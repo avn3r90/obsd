@@ -1,0 +1,60 @@
+[bar/mybar]
+width = 100%
+height = 24
+radius = 0
+fixed-center = true
+background = #222222
+foreground = #ffffff
+font-0 = "monospace:size=10;1"
+modules-left = i3
+modules-center = window
+modules-right = net ram disk temp volume date
+
+; -------- Moduły --------
+
+[module/i3]
+type = internal/i3
+format = <label-state>
+label-focused = %name%
+label-focused-background = #005577
+label-focused-foreground = #ffffff
+label-occupied = %name%
+label-occupied-foreground = #aaaaaa
+label-urgent = %name%
+label-urgent-foreground = #ff5555
+
+label-min-width = 3
+
+#label-focused-padding = 1
+#label-occupied-padding = 1
+#label-urgent-padding = 1
+
+[module/window]
+type = internal/xwindow
+label = %title%
+
+[module/net]
+type = custom/script
+exec = ~/.local/bin/polybar-net.sh
+interval = 5
+
+#[module/ram]
+#type = custom/script
+#exec = ~/.local/bin/polybar-ram.sh
+#interval = 5
+
+[module/disk]
+type = custom/script
+exec = ~/.local/bin/polybar-disk.sh
+interval = 60
+
+[module/temp]
+type = custom/script
+exec = ~/.local/bin/polybar-temp.sh
+interval = 5
+
+[module/date]
+type = internal/date
+interval = 5
+date = "%Y-%m-%d %H:%M:%S"
+
